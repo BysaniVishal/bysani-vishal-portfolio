@@ -13,9 +13,9 @@ const About = () => {
         <div className="about-intro">
           <p>
             I'm a Computer Science undergraduate at{' '}
-            <strong>Sri Sivasubramaniya Nadar College of Engineering</strong>, currently working
-            as an <strong>Associate Software Engineer Intern at Accenture</strong>, where I get
-            hands-on with enterprise integrations on SAP SuccessFactors and SAP CPI.
+            <strong>Sri Sivasubramaniya Nadar College of Engineering</strong>. I interned as an{' '}
+            <strong>Associate Software Engineer at Accenture</strong>, where I got hands-on with
+            enterprise integrations on SAP SuccessFactors and SAP CPI.
           </p>
           <p>
             Outside of internship work, I spend most of my time building full-stack projects end

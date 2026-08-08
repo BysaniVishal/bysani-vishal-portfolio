@@ -1,5 +1,4 @@
 import React from 'react';
-import { Calendar } from 'lucide-react';
 
 const Experience = () => {
   return (
@@ -15,11 +14,6 @@ const Experience = () => {
           <div className="card timeline-content">
             <div className="timeline-role">Associate Software Engineer Intern</div>
             <div className="timeline-org">Accenture</div>
-            <div className="timeline-meta">
-              <span>
-                <Calendar size={14} aria-hidden="true" /> Current
-              </span>
-            </div>
             <ul className="timeline-list">
               <li>
                 Gained hands-on experience with SAP SuccessFactors, SAP CPI (Integration Suite),

@@ -16,9 +16,9 @@ const Hero = () => {
         </h1>
         <p className="subtitle">Computer Science Undergraduate &amp; Software Engineer</p>
         <p className="description">
-          I build full-stack web applications and enterprise integrations — currently an
-          Associate Software Engineer Intern at Accenture, working across React, Node.js,
-          Spring Boot, and SAP integration platforms.
+          I build full-stack web applications and enterprise integrations. I've interned as an
+          Associate Software Engineer at Accenture, and I work across React, Node.js, Spring
+          Boot, and SAP integration platforms.
         </p>
 
         <div className="cta-buttons">
