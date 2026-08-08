@@ -1,64 +1,69 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Education from './components/Education';
-import Experience from './components/Experience';
+import About from './components/About';
 import Skills from './components/Skills';
+import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Achievements from './components/Achievements';
-import Leadership from './components/Leadership';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
 
 function App() {
+  const [scrollPct, setScrollPct] = useState(0);
+
   useEffect(() => {
-    // Scroll Animation
     const observerOptions = {
       threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
+      rootMargin: '0px 0px -50px 0px',
     };
 
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
         }
       });
     }, observerOptions);
 
-    document.querySelectorAll('.scroll-animate').forEach(el => {
+    document.querySelectorAll('.scroll-animate').forEach((el) => {
       observer.observe(el);
     });
 
-    // Navbar Background on Scroll
     const handleScroll = () => {
-      const navbar = document.querySelector('.navbar');
-      if (window.scrollY > 100) {
-        navbar.style.background = 'rgba(15, 23, 42, 0.98)';
-      } else {
-        navbar.style.background = 'rgba(15, 23, 42, 0.95)';
-      }
+      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+      const max = scrollHeight - clientHeight;
+      setScrollPct(max > 0 ? (scrollTop / max) * 100 : 0);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
+      observer.disconnect();
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
   return (
     <div className="App">
+      <a href="#main" className="skip-link">
+        Skip to main content
+      </a>
+      <div className="scroll-progress" style={{ width: `${scrollPct}%` }} aria-hidden="true" />
       <Navbar />
-      <Hero />
-      <div className="main-content">
-        <Education />
-        <Experience />
+      <main id="main">
+        <Hero />
+        <About />
         <Skills />
+        <Experience />
         <Projects />
         <Achievements />
-        <Leadership />
-      </div>
+        <Contact />
+      </main>
+      <Footer />
     </div>
   );
 }
 
-export default App; 
+export default App;

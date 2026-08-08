@@ -1,93 +1,133 @@
 import React from 'react';
+import { ExternalLink } from 'lucide-react';
+import { GithubIcon } from './icons/BrandIcons';
+
+const PROJECTS = [
+  {
+    name: 'Campus Ride Sharing Platform',
+    image: '/assets/campus_rideshare.jpg',
+    alt: 'Dashboard preview for the Campus Ride Sharing Platform',
+    description:
+      'A full-stack ride-sharing platform for campus commuters, with a built-in companion finder for hostel students.',
+    highlights: [
+      'Register, authenticate, create, search, and join rides in real time',
+      '10+ RESTful API endpoints built with Express Router following MVC architecture',
+      'JWT authentication, bcrypt password hashing, and Google Sign-In',
+      'Deployed on Vercel (frontend) and Render (backend) as a two-member team',
+    ],
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
+    github: 'https://github.com/asfarbros/campus-rideshare',
+    live: 'https://campus-rideshare-pied.vercel.app',
+  },
+  {
+    name: 'CraveBite — Restaurant Website',
+    image: '/assets/cravebite.jpg',
+    alt: 'Menu and table booking preview for the CraveBite restaurant website',
+    description:
+      'A responsive restaurant management platform for menu browsing, table reservations, and event hall bookings.',
+    highlights: [
+      'Secure user authentication with Stripe integration for payments',
+      'EmailJS integration for automated booking confirmations',
+      'Backend services built with Express.js and MongoDB',
+      'AI chatbot integrated to assist visitors with menu and booking questions',
+    ],
+    tech: ['HTML', 'CSS', 'JavaScript', 'Express.js', 'MongoDB'],
+    github: 'https://github.com/BysaniVishal/CraveBite',
+    live: 'https://crave-bite-seven.vercel.app',
+  },
+  {
+    name: 'MindScape — Mental Well-being Platform',
+    image: '/assets/mindscape.jpg',
+    alt: 'Mood analytics dashboard preview for the MindScape platform',
+    description:
+      'A privacy-focused mental well-being platform for students, combining an AI chatbot with mood analytics and personalized dashboards.',
+    highlights: [
+      'Secure user authentication with Supabase for real-time data storage and profile management',
+      'Mood analytics and personalized dashboards for tracking emotional well-being',
+      'Hybrid support model pairing AI assistance with human intervention for early distress detection',
+    ],
+    tech: ['React', 'Supabase'],
+    github: null,
+    live: null,
+  },
+  {
+    name: 'Lost and Found Application',
+    image: '/assets/lost_found.jpg',
+    alt: 'Report tracking preview for the Lost and Found application',
+    description:
+      'A full-stack Lost & Found platform that lets campus users report, search, and claim lost items.',
+    highlights: [
+      'REST APIs following MVC architecture connecting the Vue.js frontend to a Spring Boot backend',
+      'Supabase-backed data storage for reported and claimed items',
+    ],
+    tech: ['Spring Boot', 'Vue.js', 'Supabase'],
+    github: 'https://github.com/asfarbros/post-found',
+    live: 'https://post-found.vercel.app',
+  },
+];
 
 const Projects = () => {
   return (
     <section id="projects" className="section scroll-animate">
-      <h2>Projects</h2>
-      <div className="projects-grid">
-        <div className="project-card">
-          <h3>SmartTelAI - Plan Recommender with GenAI Insights</h3>
-          <div className="tech-stack">Python, Pandas, Scikit-learn, Clustering</div>
-          <ul>
-            <li>Developed a telecom plan recommendation engine using clustering and ML models, enhanced with Gemini GenAI for personalized natural-language feedback based on usage patterns on a synthetic dataset of 1000+ profiles.</li>
-            <li>Achieved 85%+ prediction accuracy and contextual AI explanation.</li>
-          </ul>
-        </div>
+      <div className="section-header">
+        <span className="section-eyebrow">Projects</span>
+        <h2 className="section-title">Things I've built</h2>
+        <p className="section-subtitle">
+          Full-stack projects built end to end — from database schema to deployed UI.
+        </p>
+      </div>
 
-        <div className="project-card">
-          <h3>Integrated Railway Ticket Booking System</h3>
-          <div className="tech-stack">C, File Handling</div>
-          <ul>
-            <li>Built a railway booking system with seat selection, food, and porter services, improving travel convenience.</li>
-            <li>Applied Zeller's Congruence and Dijkstra's algorithm to optimize train availability and route suggestions.</li>
-          </ul>
-        </div>
-
-        <div className="project-card">
-          <h3>Budget Finance Tracker</h3>
-          <div className="tech-stack">Java, Swing, GridBagLayout, File Handling, OOPS</div>
-          <ul>
-            <li>Developed a Java-based personal finance app to manage transactions, create budgets, and calculate tax and debt.</li>
-            <li>Streamlined payment tracking and decision-making through a unified interface using Swing GUI.</li>
-            <li>Applied OOP principles with text file persistence to ensure modularity and data security.</li>
-          </ul>
-        </div>
-
-        <div className="project-card">
-          <h3>Relationship Compatibility Tracker</h3>
-          <div className="tech-stack">Python, Pandas, Scikit-learn, K-means, Logistic Regression</div>
-          <ul>
-            <li>Analyzed 1,000+ row dataset to predict compatibility using K-means clustering and logistic regression.</li>
-            <li>Boosted model accuracy by 20% through feature engineering and tuning techniques.</li>
-          </ul>
-        </div>
-
-        <div className="project-card">
-          <h3>Anemia Detection Using Machine Learning</h3>
-          <div className="tech-stack">Python, Machine Learning, Scikit-learn, Jupyter Notebook, EDA</div>
-          <ul>
-            <li>Developed a supervised learning approach to classify individuals as anemic or non-anemic based on medical attributes including hemoglobin levels.</li>
-            <li>Implemented comprehensive preprocessing, EDA with visualizations, and feature selection for medical dataset analysis.</li>
-            <li>Built and evaluated multiple ML models (Logistic Regression, Decision Trees) with accuracy, precision, recall, and F1-score metrics.</li>
-            <li>Created confusion matrix visualizations and easy-to-follow Jupyter notebook for reproducibility and medical research applications.</li>
-          </ul>
-        </div>
-
-        <div className="project-card">
-          <h3>IBM Stock Price Time Series Analysis</h3>
-          <div className="tech-stack">Python, Pandas, NumPy, Matplotlib, Statsmodels, Facebook Prophet</div>
-          <ul>
-            <li>Conducted comprehensive time series analysis on IBM historical stock prices to identify patterns, trends, and seasonality in financial data.</li>
-            <li>Implemented data preprocessing, visualization, and trend decomposition techniques for financial time series analysis.</li>
-            <li>Built ARIMA models for univariate forecasting and Facebook Prophet for flexible, interpretable forecasts of stock prices.</li>
-            <li>Applied statistical and machine learning approaches to predict future stock values with emphasis on financial market analysis.</li>
-          </ul>
-        </div>
-
-        <div className="project-card">
-          <h3>Spotify Clone - Telugu Music Player</h3>
-          <div className="tech-stack">HTML, CSS, JavaScript, Frontend Development</div>
-          <ul>
-            <li>Built a fully functional Spotify clone using vanilla HTML, CSS, and JavaScript without any external libraries or frameworks.</li>
-            <li>Implemented a custom music player with Telugu song playlist, dynamic UI updates, and automatic track progression.</li>
-            <li>Developed responsive design with custom buttons, smooth animations, and intuitive user experience for music playback.</li>
-            <li>Created a complete frontend practice project showcasing modern web development skills and audio handling capabilities.</li>
-          </ul>
-        </div>
-
-        <div className="project-card">
-          <h3>Clima - Weather App</h3>
-          <div className="tech-stack">HTML, CSS, JavaScript, OpenWeatherMap API, Geolocation</div>
-          <ul>
-            <li>Developed a comprehensive weather application that fetches current weather data for user's location and any searched city worldwide.</li>
-            <li>Integrated OpenWeatherMap API to retrieve real-time weather information including temperature, humidity, wind speed, and weather conditions.</li>
-            <li>Implemented geolocation functionality to automatically detect and display weather for user's current location.</li>
-            <li>Built search functionality allowing users to find weather details for any specific city by name with responsive design and intuitive UI.</li>
-          </ul>
-        </div>
+      <div className="projects-grid stagger-grid scroll-animate">
+        {PROJECTS.map((project) => (
+          <div className="project-card" key={project.name}>
+            <div className="project-media">
+              <img src={project.image} alt={project.alt} loading="lazy" />
+            </div>
+            <div className="project-body">
+              <h3 className="project-title">{project.name}</h3>
+              <p className="project-desc">{project.description}</p>
+              <ul className="project-highlights">
+                {project.highlights.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <div className="project-tags">
+                {project.tech.map((t) => (
+                  <span className="tag" key={t}>
+                    {t}
+                  </span>
+                ))}
+              </div>
+              {(project.github || project.live) && (
+                <div className="project-links">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-secondary btn-sm"
+                    >
+                      <GithubIcon size={16} /> Code
+                    </a>
+                  )}
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary btn-sm"
+                    >
+                      <ExternalLink size={16} aria-hidden="true" /> Live Demo
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
 };
 
-export default Projects; 
+export default Projects;

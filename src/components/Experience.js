@@ -1,33 +1,54 @@
 import React from 'react';
+import { Calendar } from 'lucide-react';
 
 const Experience = () => {
   return (
     <section id="experience" className="section scroll-animate">
-      <h2>Experience</h2>
-      <div className="experience-grid">
-        <div className="experience-item">
-          <h3>Power Apps Intern</h3>
-          <div className="company">Krish Services Group</div>
-          <div className="duration">June 2025 – July 2025</div>
-          <ul>
-            <li>Built an Employee Management App with Canva UI, CRUD operations & Power Automate flows for real-time actions.</li>
-            <li>Developed a Shopping Cart app leveraging Grid controls for smooth product selection and management.</li>
-            <li>Hands-on experience with Power Apps, Power Automate, Canva, and low-code UI/UX design.</li>
-          </ul>
-        </div>
+      <div className="section-header">
+        <span className="section-eyebrow">Experience</span>
+        <h2 className="section-title">Where I've worked</h2>
+      </div>
 
-        <div className="experience-item">
-          <h3>Data Science & Analytics Intern</h3>
-          <div className="company">Zidio Development</div>
-          <div className="duration">July 2025 - Present</div>
-          <ul>
-            <li>Performed time series analysis on stock market data using ARIMA and Prophet models to forecast future trends.</li>
-            <li>Applied tools like Pandas, Matplotlib, and Scikit-learn to derive insights and build predictive models.</li>
-          </ul>
+      <div className="timeline">
+        <div className="timeline-item">
+          <span className="timeline-dot" aria-hidden="true" />
+          <div className="card timeline-content">
+            <div className="timeline-role">Associate Software Engineer Intern</div>
+            <div className="timeline-org">Accenture</div>
+            <div className="timeline-meta">
+              <span>
+                <Calendar size={14} aria-hidden="true" /> Current
+              </span>
+            </div>
+            <ul className="timeline-list">
+              <li>
+                Gained hands-on experience with SAP SuccessFactors, SAP CPI (Integration Suite),
+                and SAP BTP while working on enterprise HR workflows, API integrations,
+                monitoring, and troubleshooting.
+              </li>
+              <li>
+                Assisted in enhancing Python code for an UPSERT Work Schedule integration by
+                correcting JSON payloads, authentication flow, and update/insert logic for SAP
+                SuccessFactors APIs.
+              </li>
+              <li>
+                Debugged enterprise integration issues by identifying API failures, correcting
+                endpoint URLs, improving error handling, and resolving function invocation issues
+                to ensure successful API execution.
+              </li>
+            </ul>
+            <div className="timeline-tags">
+              <span className="tag">SAP SuccessFactors</span>
+              <span className="tag">SAP CPI</span>
+              <span className="tag">SAP BTP</span>
+              <span className="tag">Python</span>
+              <span className="tag">REST APIs</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 };
 
-export default Experience; 
+export default Experience;
