@@ -11,15 +11,6 @@ const Hero = () => {
       </div>
 
       <div className="hero-content">
-        <div className="hero-photo-wrap">
-          <img src="/assets/profile.jpg" alt="Portrait of Bysani Vishal" className="profile-photo" />
-        </div>
-
-        <span className="hero-eyebrow">
-          <span className="dot" aria-hidden="true" />
-          Open to Software Engineering Internships
-        </span>
-
         <h1>
           Hi, I'm <span className="gradient-text">Bysani Vishal</span>
         </h1>
