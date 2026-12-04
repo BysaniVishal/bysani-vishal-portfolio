@@ -7,7 +7,8 @@ const FEATURED_PROJECTS = [
   {
     name: 'Campus Ride Sharing Platform',
     image: '/assets/campus_rideshare.jpg',
-    alt: 'Dashboard preview for the Campus Ride Sharing Platform',
+    size: [1901, 900],
+    alt: 'Campus RideShare home page with the headline "Shared rides, Better journeys!"',
     description:
       'A full-stack ride-sharing platform for campus commuters, with a built-in companion finder for hostel students.',
     highlights: [
@@ -39,8 +40,8 @@ const FEATURED_PROJECTS = [
   {
     name: 'CraveBite — Restaurant Website',
     image: '/assets/cravebite.jpg',
-    zoom: 1.09, // crops the white frame in the screenshot
-    alt: 'Menu and table booking preview for the CraveBite restaurant website',
+    size: [1895, 899],
+    alt: 'CraveBite home page with the headline "Satisfy Your Cravings" over a table of food',
     description:
       'A responsive restaurant platform for menu browsing, table reservations, and event hall bookings.',
     highlights: [
@@ -54,24 +55,10 @@ const FEATURED_PROJECTS = [
     live: 'https://crave-bite-seven.vercel.app',
   },
   {
-    name: 'MindScape — Mental Well-being Platform',
-    image: '/assets/mindscape.jpg',
-    alt: 'Mood analytics dashboard preview for the MindScape platform',
-    description:
-      'A privacy-focused mental well-being platform for students, combining an AI chatbot with mood analytics and personalized dashboards.',
-    highlights: [
-      'Secure user authentication with Supabase for real-time data storage and profile management',
-      'Mood analytics and personalized dashboards for tracking emotional well-being',
-      'Hybrid support model pairing AI assistance with human intervention for early distress detection',
-    ],
-    tech: ['React', 'Supabase'],
-    github: null,
-    live: null,
-  },
-  {
     name: 'Lost and Found Application',
     image: '/assets/lost_found.jpg',
-    alt: 'Report tracking preview for the Lost and Found application',
+    size: [1876, 879],
+    alt: 'Found & Lost welcome page with a lost-and-found box and login options',
     description:
       'A full-stack Lost & Found platform that lets campus users report, search, and claim lost items.',
     highlights: [
@@ -85,6 +72,13 @@ const FEATURED_PROJECTS = [
 ];
 
 const MORE_PROJECTS = [
+  {
+    name: 'MindScape — Mental Well-being Platform',
+    description:
+      'A privacy-focused platform for students with an AI chatbot, mood analytics, and personalized dashboards. Supabase handles authentication and real-time data, and a hybrid support model pairs AI assistance with human intervention for early distress detection.',
+    tech: ['React', 'Supabase'],
+    github: null,
+  },
   {
     name: 'GlassBox AI',
     description:
@@ -182,7 +176,7 @@ const BANDS = [
   { ground: 'band-royal', layout: 'case-lead', projects: FEATURED_PROJECTS.slice(0, 1) },
   { ground: 'band-ice', layout: 'case-left', projects: FEATURED_PROJECTS.slice(1, 2) },
   { ground: 'band-cobalt', layout: 'case-right', projects: FEATURED_PROJECTS.slice(2, 3) },
-  { ground: 'band-powder', layout: 'case-pair', projects: FEATURED_PROJECTS.slice(3) },
+  { ground: 'band-powder', layout: 'case-left', projects: FEATURED_PROJECTS.slice(3) },
 ];
 
 const Tech = ({ items }) => (
@@ -193,47 +187,50 @@ const Tech = ({ items }) => (
   </ul>
 );
 
-const CaseStudy = ({ project }) => (
-  <article className="case">
-    <h3 className="case-title reveal-lines">{project.name}</h3>
-    <div className="case-media">
-      <div className="case-shot">
-        <img
-          src={project.image}
-          alt={project.alt}
-          loading="lazy"
-          width="1376"
-          height="768"
-          style={project.zoom && { transform: `scale(${project.zoom})` }}
-        />
-        <span className="case-cover" aria-hidden="true" />
-      </div>
-    </div>
-    <div className="case-body rise">
-      <p className="case-desc">{project.description}</p>
-      <ul className="case-points">
-        {project.highlights.map((point) => (
-          <li key={point}>{point}</li>
-        ))}
-      </ul>
-      <Tech items={project.tech} />
-      {(project.github || project.live) && (
-        <div className="case-links">
-          {project.live && (
-            <a href={project.live} target="_blank" rel="noopener noreferrer" className="btn btn-solid magnetic">
-              <ExternalLink size={17} aria-hidden="true" /> Live Demo
-            </a>
-          )}
-          {project.github && (
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-line magnetic">
-              <GithubIcon size={17} /> Code
-            </a>
-          )}
+const CaseStudy = ({ project }) => {
+  const [width, height] = project.size || [1376, 768];
+
+  return (
+    <article className="case">
+      <h3 className="case-title reveal-lines">{project.name}</h3>
+      <div className="case-media">
+        <div className="case-shot">
+          <img
+            src={project.image}
+            alt={project.alt}
+            loading="lazy"
+            width={width}
+            height={height}
+          />
+          <span className="case-cover" aria-hidden="true" />
         </div>
-      )}
-    </div>
-  </article>
-);
+      </div>
+      <div className="case-body rise">
+        <p className="case-desc">{project.description}</p>
+        <ul className="case-points">
+          {project.highlights.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+        <Tech items={project.tech} />
+        {(project.github || project.live) && (
+          <div className="case-links">
+            {project.live && (
+              <a href={project.live} target="_blank" rel="noopener noreferrer" className="btn btn-solid magnetic">
+                <ExternalLink size={17} aria-hidden="true" /> Live Demo
+              </a>
+            )}
+            {project.github && (
+              <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-line magnetic">
+                <GithubIcon size={17} /> Code
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+};
 
 const Projects = () => {
   return (
@@ -256,7 +253,7 @@ const Projects = () => {
       <div className="band band-ice">
         <header className="index-head">
           <h3 className="reveal-lines">More Projects</h3>
-          <p className="rise">Additional projects from my GitHub, spanning ML, tooling, and coursework.</p>
+          <p className="rise">Additional projects spanning ML, tooling, and coursework.</p>
         </header>
         <ul className="index">
           {MORE_PROJECTS.map((project) => (
@@ -264,14 +261,16 @@ const Projects = () => {
               <h4>{project.name}</h4>
               <p>{project.description}</p>
               <Tech items={project.tech} />
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Code for ${project.name} on GitHub`}
-              >
-                <GithubIcon size={18} /> Code
-              </a>
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Code for ${project.name} on GitHub`}
+                >
+                  <GithubIcon size={18} /> Code
+                </a>
+              )}
             </li>
           ))}
         </ul>
