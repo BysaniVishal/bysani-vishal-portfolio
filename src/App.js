@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useRef } from 'react';
+import Loader from './components/Loader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -8,49 +9,18 @@ import Projects from './components/Projects';
 import Achievements from './components/Achievements';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import useScrollMotion from './hooks/useScrollMotion';
 
 function App() {
-  const [scrollPct, setScrollPct] = useState(0);
-
-  useEffect(() => {
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px',
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, observerOptions);
-
-    document.querySelectorAll('.scroll-animate').forEach((el) => {
-      observer.observe(el);
-    });
-
-    const handleScroll = () => {
-      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
-      const max = scrollHeight - clientHeight;
-      setScrollPct(max > 0 ? (scrollTop / max) * 100 : 0);
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
+  const rootRef = useRef(null);
+  useScrollMotion(rootRef);
 
   return (
-    <div className="App">
+    <div className="App" ref={rootRef}>
       <a href="#main" className="skip-link">
         Skip to main content
       </a>
-      <div className="scroll-progress" style={{ width: `${scrollPct}%` }} aria-hidden="true" />
+      <Loader />
       <Navbar />
       <main id="main">
         <Hero />

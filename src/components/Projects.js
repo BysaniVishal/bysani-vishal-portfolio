@@ -1,6 +1,7 @@
 import React from 'react';
 import { ExternalLink } from 'lucide-react';
 import { GithubIcon } from './icons/BrandIcons';
+import SectionHead from './SectionHead';
 
 const FEATURED_PROJECTS = [
   {
@@ -10,9 +11,10 @@ const FEATURED_PROJECTS = [
     description:
       'A full-stack ride-sharing platform for campus commuters, with a built-in companion finder for hostel students.',
     highlights: [
-      'Register, authenticate, create, search, and join rides in real time',
+      'Register, authenticate, create, search, and join rides in one place',
       '10+ RESTful API endpoints built with Express Router following MVC architecture',
       'JWT authentication, bcrypt password hashing, and Google Sign-In',
+      'Reusable middleware for authentication and request handling',
       'Deployed on Vercel (frontend) and Render (backend) as a two-member team',
     ],
     tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
@@ -20,19 +22,35 @@ const FEATURED_PROJECTS = [
     live: 'https://campus-rideshare-pied.vercel.app',
   },
   {
+    name: 'SkillSwap — Peer-to-Peer Skill Exchange',
+    image: '/assets/skillswap.jpg',
+    alt: 'SkillSwap landing page with the headline "Learn what you want. Teach what you know."',
+    description:
+      'A full-stack platform where college students teach and learn skills through mutually beneficial swaps, with profiles, requests, sessions, and reviews.',
+    highlights: [
+      'Matching system that scores students on skills, proficiency, availability, learning preferences, and reputation',
+      'Gemini-powered chatbot that spots what you want to learn, finds a match, and sends the swap request for you',
+      'Live WebRTC video sessions with a Socket.IO whiteboard and chat',
+    ],
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Redis'],
+    github: 'https://github.com/BysaniVishal/SkillSwap',
+    live: 'https://skill-swap-three-omega.vercel.app',
+  },
+  {
     name: 'CraveBite — Restaurant Website',
     image: '/assets/cravebite.jpg',
+    zoom: 1.09, // crops the white frame in the screenshot
     alt: 'Menu and table booking preview for the CraveBite restaurant website',
     description:
-      'A responsive restaurant management platform for menu browsing, table reservations, and event hall bookings.',
+      'A responsive restaurant platform for menu browsing, table reservations, and event hall bookings.',
     highlights: [
       'Secure user authentication with Stripe integration for payments',
-      'EmailJS integration for automated booking confirmations',
-      'Backend services built with Express.js and MongoDB',
+      'EmailJS integration for automated booking confirmations and transactional emails',
+      'RESTful backend services built with Express.js and MongoDB',
       'AI chatbot integrated to assist visitors with menu and booking questions',
     ],
-    tech: ['HTML', 'CSS', 'JavaScript', 'Express.js', 'MongoDB'],
-    github: 'https://github.com/BysaniVishal/CraveBite',
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
+    github: 'https://github.com/BysaniVishal/crave_bite',
     live: 'https://crave-bite-seven.vercel.app',
   },
   {
@@ -70,7 +88,7 @@ const MORE_PROJECTS = [
   {
     name: 'GlassBox AI',
     description:
-      'A concept for detecting bias and improving transparency in AI-driven hiring and lending decisions — a SAP HackFest 2025 submission that reached the Top 200 of 4,000+ teams.',
+      'An interpretable AI solution designed to detect and analyze bias in machine learning models used for hiring and lending, and to explain their predictions in plain terms. Our SAP HackFest 2025 submission reached the Top 200 of 4,000+ teams.',
     tech: ['Concept', 'Responsible AI'],
     github: 'https://github.com/BysaniVishal/GlassBox-AI',
   },
@@ -159,96 +177,104 @@ const MORE_PROJECTS = [
   },
 ];
 
+// Each featured project gets its own ground and composition.
+const BANDS = [
+  { ground: 'band-royal', layout: 'case-lead', projects: FEATURED_PROJECTS.slice(0, 1) },
+  { ground: 'band-ice', layout: 'case-left', projects: FEATURED_PROJECTS.slice(1, 2) },
+  { ground: 'band-cobalt', layout: 'case-right', projects: FEATURED_PROJECTS.slice(2, 3) },
+  { ground: 'band-powder', layout: 'case-pair', projects: FEATURED_PROJECTS.slice(3) },
+];
+
+const Tech = ({ items }) => (
+  <ul className="tech">
+    {items.map((item) => (
+      <li key={item}>{item}</li>
+    ))}
+  </ul>
+);
+
+const CaseStudy = ({ project }) => (
+  <article className="case">
+    <h3 className="case-title reveal-lines">{project.name}</h3>
+    <div className="case-media">
+      <div className="case-shot">
+        <img
+          src={project.image}
+          alt={project.alt}
+          loading="lazy"
+          width="1376"
+          height="768"
+          style={project.zoom && { transform: `scale(${project.zoom})` }}
+        />
+        <span className="case-cover" aria-hidden="true" />
+      </div>
+    </div>
+    <div className="case-body rise">
+      <p className="case-desc">{project.description}</p>
+      <ul className="case-points">
+        {project.highlights.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+      </ul>
+      <Tech items={project.tech} />
+      {(project.github || project.live) && (
+        <div className="case-links">
+          {project.live && (
+            <a href={project.live} target="_blank" rel="noopener noreferrer" className="btn btn-solid magnetic">
+              <ExternalLink size={17} aria-hidden="true" /> Live Demo
+            </a>
+          )}
+          {project.github && (
+            <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-line magnetic">
+              <GithubIcon size={17} /> Code
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  </article>
+);
+
 const Projects = () => {
   return (
-    <section id="projects" className="section scroll-animate">
-      <div className="section-header">
-        <span className="section-eyebrow">Projects</span>
-        <h2 className="section-title">Things I've built</h2>
-        <p className="section-subtitle">
-          Full-stack projects built end to end — from database schema to deployed UI.
-        </p>
-      </div>
-
-      <div className="projects-grid stagger-grid scroll-animate">
-        {FEATURED_PROJECTS.map((project) => (
-          <div className="project-card" key={project.name}>
-            <div className="project-media">
-              <img src={project.image} alt={project.alt} loading="lazy" />
-            </div>
-            <div className="project-body">
-              <h3 className="project-title">{project.name}</h3>
-              <p className="project-desc">{project.description}</p>
-              <ul className="project-highlights">
-                {project.highlights.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-              <div className="project-tags">
-                {project.tech.map((t) => (
-                  <span className="tag" key={t}>
-                    {t}
-                  </span>
-                ))}
-              </div>
-              {(project.github || project.live) && (
-                <div className="project-links">
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-secondary btn-sm"
-                    >
-                      <GithubIcon size={16} /> Code
-                    </a>
-                  )}
-                  {project.live && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-primary btn-sm"
-                    >
-                      <ExternalLink size={16} aria-hidden="true" /> Live Demo
-                    </a>
-                  )}
-                </div>
-              )}
-            </div>
+    <section id="projects">
+      {BANDS.map((band, i) => (
+        <div className={`band ${band.ground}`} key={band.ground}>
+          {i === 0 && (
+            <SectionHead number="04" label="Projects" title="Things I've built">
+              Full-stack projects built end to end — from database schema to deployed UI.
+            </SectionHead>
+          )}
+          <div className={band.layout}>
+            {band.projects.map((project) => (
+              <CaseStudy project={project} key={project.name} />
+            ))}
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
 
-      <div className="more-projects-header">
-        <h3>More Projects</h3>
-        <p className="section-subtitle">Additional projects from my GitHub, spanning ML, tooling, and coursework.</p>
-      </div>
-
-      <div className="projects-grid-compact stagger-grid scroll-animate">
-        {MORE_PROJECTS.map((project) => (
-          <div className="card project-card-compact" key={project.name}>
-            <h4>{project.name}</h4>
-            <p>{project.description}</p>
-            <div className="project-tags">
-              {project.tech.map((t) => (
-                <span className="tag" key={t}>
-                  {t}
-                </span>
-              ))}
-            </div>
-            <div className="project-links">
+      <div className="band band-ice">
+        <header className="index-head">
+          <h3 className="reveal-lines">More Projects</h3>
+          <p className="rise">Additional projects from my GitHub, spanning ML, tooling, and coursework.</p>
+        </header>
+        <ul className="index">
+          {MORE_PROJECTS.map((project) => (
+            <li className="index-row" key={project.name}>
+              <h4>{project.name}</h4>
+              <p>{project.description}</p>
+              <Tech items={project.tech} />
               <a
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-secondary btn-sm"
+                aria-label={`Code for ${project.name} on GitHub`}
               >
-                <GithubIcon size={16} /> Code
+                <GithubIcon size={18} /> Code
               </a>
-            </div>
-          </div>
-        ))}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

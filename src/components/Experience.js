@@ -1,46 +1,56 @@
 import React from 'react';
+import SectionHead from './SectionHead';
+import TechIcon from './icons/TechIcon';
+
+const WORK = [
+  {
+    area: 'SAP platforms',
+    text: 'Gained hands-on experience with SAP SuccessFactors, SAP CPI (Integration Suite), and SAP BTP while working on enterprise HR workflows, API integrations, monitoring, and troubleshooting.',
+  },
+  {
+    area: 'Python integration',
+    text: 'Assisted in enhancing Python code for an UPSERT Work Schedule integration by correcting JSON payloads, authentication flow, and update/insert logic for SAP SuccessFactors APIs.',
+  },
+  {
+    area: 'API debugging',
+    text: 'Debugged enterprise integration issues by identifying API failures, correcting endpoint URLs, improving error handling, and resolving function invocation issues to ensure successful API execution.',
+  },
+];
+
+const STACK = ['SAP SuccessFactors', 'SAP CPI', 'SAP BTP', 'Python', 'REST APIs'];
 
 const Experience = () => {
   return (
-    <section id="experience" className="section scroll-animate">
-      <div className="section-header">
-        <span className="section-eyebrow">Experience</span>
-        <h2 className="section-title">Where I've worked</h2>
-      </div>
+    <section id="experience" className="band band-powder">
+      <SectionHead number="03" label="Experience" title="Where I've worked" />
 
-      <div className="timeline">
-        <div className="timeline-item">
-          <span className="timeline-dot" aria-hidden="true" />
-          <div className="card timeline-content">
-            <div className="timeline-role">Associate Software Engineer Intern</div>
-            <div className="timeline-org">Accenture</div>
-            <ul className="timeline-list">
-              <li>
-                Gained hands-on experience with SAP SuccessFactors, SAP CPI (Integration Suite),
-                and SAP BTP while working on enterprise HR workflows, API integrations,
-                monitoring, and troubleshooting.
+      <article className="job">
+        <header className="job-head rise">
+          <h3>
+            <TechIcon name="Accenture" /> Accenture
+          </h3>
+          <p>Associate Software Engineer Intern</p>
+        </header>
+
+        <div className="timeline">
+          <span className="timeline-line" aria-hidden="true" />
+          <ul>
+            {WORK.map((item) => (
+              <li key={item.area}>
+                <span className="timeline-dot" aria-hidden="true" />
+                <h4 className="rise">{item.area}</h4>
+                <p className="rise">{item.text}</p>
               </li>
-              <li>
-                Assisted in enhancing Python code for an UPSERT Work Schedule integration by
-                correcting JSON payloads, authentication flow, and update/insert logic for SAP
-                SuccessFactors APIs.
-              </li>
-              <li>
-                Debugged enterprise integration issues by identifying API failures, correcting
-                endpoint URLs, improving error handling, and resolving function invocation issues
-                to ensure successful API execution.
-              </li>
-            </ul>
-            <div className="timeline-tags">
-              <span className="tag">SAP SuccessFactors</span>
-              <span className="tag">SAP CPI</span>
-              <span className="tag">SAP BTP</span>
-              <span className="tag">Python</span>
-              <span className="tag">REST APIs</span>
-            </div>
-          </div>
+            ))}
+          </ul>
         </div>
-      </div>
+
+        <ul className="tech rise">
+          {STACK.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </article>
     </section>
   );
 };
